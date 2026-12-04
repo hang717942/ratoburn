@@ -1,0 +1,11 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.pfx
+*.p12
+*.snk
+*.pubxml.user
+Results_*/
+Publish/

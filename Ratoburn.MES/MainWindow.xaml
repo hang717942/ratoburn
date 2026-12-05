@@ -1,1 +1,45 @@
-<Window x:Class="Ratoburn.MES.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="래토번 MES DEMO" Width="1250" Height="800" MinWidth="900" MinHeight="600" FontFamily="Malgun Gothic" Background="#EDF2F7"><DockPanel><Border DockPanel.Dock="Top" Background="#142B46" Padding="20"><DockPanel><CheckBox DockPanel.Dock="Right" Content="MySQL 제품정보 모드" Foreground="White" IsChecked="{Binding UseDatabase}" VerticalAlignment="Center"/><TextBlock Text="RATOBURN  |  스마트공장 MES" Foreground="White" FontSize="24" FontWeight="Bold"/></DockPanel></Border><Border DockPanel.Dock="Bottom" Background="#DCE6EF" Padding="12"><TextBlock Text="{Binding Status}"/></Border><Border DockPanel.Dock="Left" Width="235" Background="#203B57" Padding="10"><TreeView ItemsSource="{Binding Menus}" SelectedItemChanged="MenuChanged" Background="Transparent" BorderThickness="0" Foreground="White"><TreeView.Resources><Style TargetType="TreeViewItem"><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="4"/></Style></TreeView.Resources><TreeView.ItemTemplate><HierarchicalDataTemplate ItemsSource="{Binding Children}"><TextBlock Text="{Binding Name}" Margin="0,4"/></HierarchicalDataTemplate></TreeView.ItemTemplate></TreeView></Border><Grid Margin="20"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions><TextBlock Text="{Binding Title}" FontSize="26" FontWeight="Bold" Foreground="#142B46" Margin="0,0,0,16"/><WrapPanel Grid.Row="1" Margin="0,0,0,12"><TextBox Width="180" Margin="4" VerticalContentAlignment="Center" Text="{Binding Search,UpdateSourceTrigger=PropertyChanged}"/><Button Content="조회" Command="{Binding RefreshCommand}"/><Button Content="신규 제품" Command="{Binding NewCommand}"/><Button Content="제품 저장" Command="{Binding SaveCommand}"/><Button Content="사용중지" Command="{Binding DisableCommand}"/><Button Content="SCADA 시작/정지" Command="{Binding ToggleCommand}"/></WrapPanel><DataGrid Grid.Row="2" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" IsReadOnly="{Binding ReadOnly}"/></Grid></DockPanel></Window>
+<Window x:Class="Ratoburn.MES.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="래토번 MES DEMO" Width="1250" Height="800" MinWidth="900" MinHeight="600" FontFamily="Malgun Gothic" Background="#EDF2F7">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#142B46" Padding="20">
+            <DockPanel>
+                <CheckBox DockPanel.Dock="Right" Content="MySQL 제품정보 모드" Foreground="White" IsChecked="{Binding UseDatabase}" VerticalAlignment="Center"/>
+                <TextBlock Text="RATOBURN  |  스마트공장 MES" Foreground="White" FontSize="24" FontWeight="Bold"/>
+            </DockPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Background="#DCE6EF" Padding="12">
+            <TextBlock Text="{Binding Status}"/>
+        </Border>
+        <Border DockPanel.Dock="Left" Width="235" Background="#203B57" Padding="10">
+            <TreeView ItemsSource="{Binding Menus}" SelectedItemChanged="MenuChanged" Background="Transparent" BorderThickness="0" Foreground="White">
+                <TreeView.Resources>
+                    <Style TargetType="TreeViewItem">
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Padding" Value="4"/>
+                    </Style>
+                </TreeView.Resources>
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                        <TextBlock Text="{Binding Name}" Margin="0,4"/>
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+        </Border>
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="{Binding Title}" FontSize="26" FontWeight="Bold" Foreground="#142B46" Margin="0,0,0,16"/>
+            <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+                <TextBox Width="180" Margin="4" VerticalContentAlignment="Center" Text="{Binding Search,UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Content="조회" Command="{Binding RefreshCommand}"/>
+                <Button Content="신규 제품" Command="{Binding NewCommand}"/>
+                <Button Content="제품 저장" Command="{Binding SaveCommand}"/>
+                <Button Content="사용중지" Command="{Binding DisableCommand}"/>
+                <Button Content="SCADA 시작/정지" Command="{Binding ToggleCommand}"/>
+            </WrapPanel>
+            <DataGrid Grid.Row="2" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" IsReadOnly="{Binding ReadOnly}"/>
+        </Grid>
+    </DockPanel>
+</Window>

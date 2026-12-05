@@ -1,1 +1,14 @@
-<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net48</TargetFramework><UseWPF>true</UseWPF><LangVersion>7.3</LangVersion><RootNamespace>Ratoburn.MES</RootNamespace><AssemblyName>Ratoburn.MES</AssemblyName></PropertyGroup><ItemGroup><PackageReference Include="MySqlConnector" Version="2.3.7"/><Reference Include="System.Configuration"/></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net48</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <LangVersion>7.3</LangVersion>
+        <RootNamespace>Ratoburn.MES</RootNamespace>
+        <AssemblyName>Ratoburn.MES</AssemblyName>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="MySqlConnector" Version="2.3.7"/>
+        <Reference Include="System.Configuration"/>
+    </ItemGroup>
+</Project>

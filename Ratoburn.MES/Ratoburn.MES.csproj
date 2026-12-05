@@ -10,5 +10,6 @@
     <ItemGroup>
         <PackageReference Include="MySqlConnector" Version="2.3.7"/>
         <Reference Include="System.Configuration"/>
+        <Compile Include="../Shared/StackerDemo.cs" Link="StackerDemo.cs"/>
     </ItemGroup>
 </Project>

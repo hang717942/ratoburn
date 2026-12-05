@@ -1,4 +1,4 @@
-<Window x:Class="Ratoburn.MES.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="래토번 MES DEMO" Width="1250" Height="800" MinWidth="900" MinHeight="600" FontFamily="Malgun Gothic" Background="#EDF2F7">
+<Window xmlns:local="clr-namespace:Ratoburn.MES" x:Class="Ratoburn.MES.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="래토번 MES DEMO" Width="1250" Height="800" MinWidth="900" MinHeight="600" FontFamily="Malgun Gothic" Background="#EDF2F7">
     <DockPanel>
         <Border DockPanel.Dock="Top" Background="#142B46" Padding="20">
             <DockPanel>
@@ -39,7 +39,14 @@
                 <Button Content="사용중지" Command="{Binding DisableCommand}"/>
                 <Button Content="SCADA 시작/정지" Command="{Binding ToggleCommand}"/>
             </WrapPanel>
-            <DataGrid Grid.Row="2" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" IsReadOnly="{Binding ReadOnly}"/>
+            <Grid Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <local:StackerPanel Visibility="{Binding FactoryVisibility}"/>
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" IsReadOnly="{Binding ReadOnly}"/>
+            </Grid>
         </Grid>
     </DockPanel>
 </Window>

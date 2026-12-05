@@ -78,6 +78,7 @@ namespace Ratoburn.MES
                 Notify();
             }
         }
+        public System.Windows.Visibility FactoryVisibility => Title == "핵심성과지표" || Title == "공정모니터링" ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed;
         public bool ReadOnly=>Title!="제품정보";
         bool busy;
         string title="핵심성과지표",status="DEMO | 가상 데이터";
@@ -89,6 +90,7 @@ namespace Ratoburn.MES
                 title=value;
                 Notify();
                 Notify(nameof(ReadOnly));
+                Notify(nameof(FactoryVisibility));
             }
         }
         public string Status
